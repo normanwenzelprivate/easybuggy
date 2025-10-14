@@ -19,8 +19,10 @@ public class OutOfMemoryErrorServlet5 extends AbstractServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
 
         try {
-            for (int i = 0; i < 1000000; i++) {
-                ClassPool pool = ClassPool.getDefault();
+            // Limit the number of dynamically generated classes to prevent OOM
+            int maxClasses = 100; // Safe upper bound to avoid memory exhaustion
+            ClassPool pool = ClassPool.getDefault();
+            for (int i = 0; i < maxClasses; i++) {
                 pool.makeClass("org.t246osslab.easybuggy.Generated" + i).toClass();
             }
         } catch (Exception e) {
